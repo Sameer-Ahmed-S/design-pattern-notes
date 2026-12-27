@@ -49,34 +49,44 @@ or
 ### UML Class Diagram (Mermaid)
 
 ```mermaid
-classInterpreterPattern
+classDiagram
     class Context {
         +double number1
         +double number2
-        +string operation
+        +getNumber1() double
+        +getNumber2() double
     }
+
     class Expression {
-        +interpret(Context context): double
+        <<interface>>
+        +interpret(context: Context) double
     }
-    class NumberExpression implements Expression {
-        +interpret(Context c): double { return c.getNumber1(); }
+
+    class NumberExpression {
+        +interpret(context: Context) double
     }
-    class OperationExpression implements Expression {
-        -Expression left
-        -Expression right
-        +interpret(Context c): double
+
+    class OperationExpression {
+        <<abstract>>
+        #Expression left
+        #Expression right
+        +interpret(context: Context) double
     }
-    class AddExpression extends OperationExpression {
-        +interpret(Context c): double { return left.interpret(c) + right.interpret(c); }
+
+    class AddExpression {
+        +interpret(context: Context) double
     }
-    class SubtractExpression extends OperationExpression {
-        +interpret(Context c): double { return left.interpret(c) - right.interpret(c); }
+
+    class SubtractExpression {
+        +interpret(context: Context) double
     }
-    Context --> Expression
-    Expression <|-- NumberExpression
-    Expression <|-- OperationExpression
+
+    Expression <|.. NumberExpression
+    Expression <|.. OperationExpression
     OperationExpression <|-- AddExpression
     OperationExpression <|-- SubtractExpression
+    OperationExpression o-- Expression : left and right operands
+    NumberExpression --> Context : reads values
 ```
 
 ### Sequence Diagram
